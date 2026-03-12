@@ -36,7 +36,7 @@ class ProductCard extends StatelessWidget {
           color: Colors.white,
           border: Border.all(
             width: 1,
-            color: ColorManager.primary.withValues(alpha:0.8),
+            color: ColorManager.primary.withValues(alpha: 0.8),
           ),
         ),
         child: Column(

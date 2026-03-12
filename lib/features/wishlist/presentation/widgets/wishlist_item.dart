@@ -34,7 +34,9 @@ class WishlistItem extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(Sizes.s16.r),
-                border: Border.all(color: ColorManager.primary.withValues(alpha: .6)),
+                border: Border.all(
+                  color: ColorManager.primary.withValues(alpha: .6),
+                ),
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(Sizes.s16.r),
