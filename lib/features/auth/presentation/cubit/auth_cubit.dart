@@ -13,7 +13,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   AuthCubit(this._register, this._login) : super(AuthInitial());
 
-    Future<void> register(RegisterRequest request) async {
+  Future<void> register(RegisterRequest request) async {
     emit(RegisterLoading());
     final result = await _register(request);
     result.fold(

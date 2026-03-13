@@ -6,10 +6,11 @@ import 'package:ecommerce/features/auth/domain/repositories/auh_repository.dart'
 import 'package:injectable/injectable.dart';
 
 @singleton
-class Register{
+class Register {
   final AuthRepository _repository;
 
   const Register(this._repository);
 
-  Future<Either<Failure, User>> call(RegisterRequest request) => _repository.register(request);
+  Future<Either<Failure, User>> call(RegisterRequest request) =>
+      _repository.register(request);
 }

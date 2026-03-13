@@ -14,4 +14,4 @@ class UserModel {
     email: json['email'] as String,
     role: json['role'] as String,
   );
-}  
+}

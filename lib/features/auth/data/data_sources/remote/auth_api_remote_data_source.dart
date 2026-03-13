@@ -40,7 +40,7 @@ class AuthApiRemoteDataSource implements AuthRemoteDataSource {
       );
       return RegisterResponse.fromJson(response.data);
     } catch (exception) {
-       String? message;
+      String? message;
       if (exception is DioException) {
         message = exception.response?.data['message'];
       }
