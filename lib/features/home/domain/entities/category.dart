@@ -3,5 +3,9 @@ class Category {
   final String name;
   final String imageURL;
 
-  const Category({required this.id, required this.name, required this.imageURL});
+  const Category({
+    required this.id,
+    required this.name,
+    required this.imageURL,
+  });
 }

@@ -67,7 +67,8 @@ class _HomeTabState extends State<HomeTab> {
                               const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
                               ),
-                          itemBuilder: (_, index) => CategoryItem(category: state.categories[index],),
+                          itemBuilder: (_, index) =>
+                              CategoryItem(category: state.categories[index]),
                           itemCount: state.categories.length,
                           scrollDirection: Axis.horizontal,
                         );
