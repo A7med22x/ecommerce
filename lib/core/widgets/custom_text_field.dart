@@ -118,6 +118,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               }
               return errorText;
             },
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             decoration: InputDecoration(
               contentPadding: EdgeInsets.all(Insets.s12.sp),
               hintText: widget.hint,

@@ -31,16 +31,13 @@ class TotalPriceAndCheckoutButton extends StatelessWidget {
               ),
             ),
             SizedBox(height: 4.h),
-            SizedBox(
-              width: 90.w,
-              child: Text(
-                'EGP $totalPrice',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: getMediumStyle(
-                  color: ColorManager.text,
-                  fontSize: FontSize.s18,
-                ),
+            Text(
+              'EGP $totalPrice',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: getMediumStyle(
+                color: ColorManager.text,
+                fontSize: FontSize.s18,
               ),
             ),
           ],
