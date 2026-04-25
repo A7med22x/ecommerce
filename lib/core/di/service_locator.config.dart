@@ -70,6 +70,22 @@ import 'package:ecommerce/features/products/domain/use_cases/get_products.dart'
     as _i551;
 import 'package:ecommerce/features/products/presentation/cubit/products_cubit.dart'
     as _i382;
+import 'package:ecommerce/features/wishlist/data/data_sources/remote/wishlist_api_remote_data_source.dart'
+    as _i397;
+import 'package:ecommerce/features/wishlist/data/data_sources/remote/wishlist_remote_data_source.dart'
+    as _i788;
+import 'package:ecommerce/features/wishlist/data/repositories/wishlist_repository_impl.dart'
+    as _i133;
+import 'package:ecommerce/features/wishlist/domain/repositories/wishlist_repository.dart'
+    as _i1016;
+import 'package:ecommerce/features/wishlist/domain/use_cases/add_product_to_wishlist.dart'
+    as _i1017;
+import 'package:ecommerce/features/wishlist/domain/use_cases/get_wishlist_products.dart'
+    as _i340;
+import 'package:ecommerce/features/wishlist/domain/use_cases/remove_product_from_wishlist.dart'
+    as _i1010;
+import 'package:ecommerce/features/wishlist/presentation/cubit/wishlist_cubit.dart'
+    as _i141;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
@@ -87,6 +103,12 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.singleton<_i361.Dio>(() => registerModule.dio);
+    gh.lazySingleton<_i788.WishlistRemoteDataSource>(
+      () => _i397.WishlistAPIRemoteDataSource(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i1016.WishlistRepository>(
+      () => _i133.WishlistRepositoryImpl(gh<_i788.WishlistRemoteDataSource>()),
+    );
     gh.lazySingleton<_i329.HomeRemoteDataSource>(
       () => _i24.HomeAPIRemoteDataSource(gh<_i361.Dio>()),
     );
@@ -104,6 +126,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.singleton<_i395.AuthLocalDataSource>(
       () => _i258.AuthSharedPrefLocalDataSource(gh<_i460.SharedPreferences>()),
+    );
+    gh.lazySingleton<_i1017.AddProductToWishlist>(
+      () => _i1017.AddProductToWishlist(gh<_i1016.WishlistRepository>()),
+    );
+    gh.lazySingleton<_i340.GetWishlistProducts>(
+      () => _i340.GetWishlistProducts(gh<_i1016.WishlistRepository>()),
+    );
+    gh.lazySingleton<_i1010.RemoveProductFromWishlist>(
+      () => _i1010.RemoveProductFromWishlist(gh<_i1016.WishlistRepository>()),
     );
     gh.lazySingleton<_i994.ProductsRepository>(
       () => _i161.ProductsRepositoryIpml(gh<_i738.ProductsRemoteDataSource>()),
@@ -144,6 +175,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.singleton<_i350.AuthCubit>(
       () => _i350.AuthCubit(gh<_i696.Register>(), gh<_i658.Login>()),
+    );
+    gh.lazySingleton<_i141.WishlistCubit>(
+      () => _i141.WishlistCubit(
+        gh<_i340.GetWishlistProducts>(),
+        gh<_i1017.AddProductToWishlist>(),
+        gh<_i1010.RemoveProductFromWishlist>(),
+      ),
     );
     gh.factory<_i382.ProductsCubit>(
       () => _i382.ProductsCubit(gh<_i551.GetProducts>()),

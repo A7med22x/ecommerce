@@ -1,30 +1,35 @@
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
+import 'package:ecommerce/features/wishlist/presentation/cubit/wishlist_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HeartButton extends StatefulWidget {
-  final void Function()? onTap;
+  final String productId;
 
-  const HeartButton({required this.onTap});
+  const HeartButton({required this.productId});
 
   @override
   State<HeartButton> createState() => _HeartButtonState();
 }
 
 class _HeartButtonState extends State<HeartButton> {
-  String heartIcon = IconsAssets.heart;
-  bool isClicked = false;
   @override
   Widget build(BuildContext context) {
+    final cubit = context.watch<WishlistCubit>();
+    final isClicked = cubit.isInWishlist(widget.productId);
+
     return InkWell(
       customBorder: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
-      onTap: () => setState(() {
-        isClicked = !isClicked;
-        heartIcon = !isClicked ? IconsAssets.heart : IconsAssets.clickedHeart;
-        widget.onTap?.call();
-      }),
+      onTap: () {
+        if (isClicked) {
+          cubit.removeProduct(widget.productId);
+        } else {
+          cubit.addProduct(widget.productId);
+        }
+      },
       child: Material(
         color: ColorManager.white,
         elevation: 5,
@@ -32,7 +37,12 @@ class _HeartButtonState extends State<HeartButton> {
         shadowColor: ColorManager.black,
         child: Padding(
           padding: const EdgeInsets.all(6),
-          child: ImageIcon(AssetImage(heartIcon), color: ColorManager.primary),
+          child: ImageIcon(
+            AssetImage(
+              isClicked ? IconsAssets.clickedHeart : IconsAssets.heart,
+            ),
+            color: ColorManager.primary,
+          ),
         ),
       ),
     );

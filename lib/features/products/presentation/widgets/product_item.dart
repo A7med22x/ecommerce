@@ -1,10 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:ecommerce/core/entities/product.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/routes/routes.dart';
 import 'package:ecommerce/core/widgets/heart_button.dart';
 import 'package:ecommerce/features/cart/presentation/cubit/cart_cubit.dart';
-import 'package:ecommerce/features/products/domain/entities/product.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -53,7 +53,7 @@ class ProductItem extends StatelessWidget {
                   PositionedDirectional(
                     top: screenSize.height * 0.01,
                     end: screenSize.width * 0.02,
-                    child: HeartButton(onTap: () {}),
+                    child: HeartButton(productId: product.id),
                   ),
                 ],
               ),

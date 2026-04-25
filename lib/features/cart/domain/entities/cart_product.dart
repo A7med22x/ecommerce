@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-class CartProduct extends Equatable{
-final String id;
+class CartProduct extends Equatable {
+  final String id;
   final String title;
   final String imageCoverURL;
 

@@ -10,6 +10,5 @@ class GetCart {
 
   const GetCart(this._repository);
 
-  Future<Either<Failure, Cart>> call() =>
-      _repository.getCart();
+  Future<Either<Failure, Cart>> call() => _repository.getCart();
 }

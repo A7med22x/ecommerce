@@ -1,11 +1,11 @@
 import 'package:ecommerce/core/di/service_locator.dart';
+import 'package:ecommerce/core/entities/product.dart';
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/color_manager.dart';
 import 'package:ecommerce/core/resources/styles_manager.dart';
 import 'package:ecommerce/core/widgets/custom_elevated_button.dart';
 import 'package:ecommerce/core/widgets/product_counter.dart';
 import 'package:ecommerce/features/cart/presentation/cubit/cart_cubit.dart';
-import 'package:ecommerce/features/products/domain/entities/product.dart';
 import 'package:ecommerce/features/products/presentation/cubit/products_cubit.dart';
 import 'package:ecommerce/features/products/presentation/cubit/products_states.dart';
 import 'package:ecommerce/features/products/presentation/widgets/product_description.dart';
@@ -69,7 +69,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             children: [
               ProductSlider(
                 items: product.imagesURL
-                    .map((imageURL) => ProductImage(imageUrl: imageURL))
+                    .map(
+                      (imageURL) => ProductImage(
+                        imageUrl: imageURL,
+                        productID: product.id,
+                      ),
+                    )
                     .toList(),
                 initialIndex: 0,
               ),

@@ -5,9 +5,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductImage extends StatelessWidget {
   final String imageUrl;
-  final void Function()? onTap;
+  final String productID;
 
-  const ProductImage({required this.imageUrl, this.onTap});
+  const ProductImage({required this.imageUrl, required this.productID});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class ProductImage extends StatelessWidget {
           borderRadius: BorderRadius.circular(15.r),
         ),
         alignment: AlignmentDirectional.topEnd,
-        child: HeartButton(onTap: onTap),
+        child: HeartButton(productId: productID),
       ),
     );
   }

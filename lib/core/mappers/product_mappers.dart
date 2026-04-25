@@ -1,5 +1,5 @@
-import 'package:ecommerce/features/products/data/models/product_model.dart';
-import 'package:ecommerce/features/products/domain/entities/product.dart';
+import 'package:ecommerce/core/entities/product.dart';
+import 'package:ecommerce/core/models/product_model.dart';
 
 extension ProductMapper on ProductModel {
   Product get toEntity => Product(

@@ -19,7 +19,7 @@ class ProductsCubit extends Cubit<ProductsState> {
     );
   }
 
-  void changeProductQuantity(int quantity){
+  void changeProductQuantity(int quantity) {
     productQuantity = quantity;
     emit(ProductQuantityChanged());
   }
